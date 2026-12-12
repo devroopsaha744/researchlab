@@ -1,4 +1,7 @@
 // All calls go to same-origin /api/*, which next.config rewrites to the FastAPI backend.
+// Each call carries the signed-in user's short-lived Neon Auth JWT; the backend verifies it.
+import { clearApiToken, getApiToken } from "@/lib/auth/client"
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message)
@@ -6,14 +9,27 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = await getApiToken()
   let res: Response
   try {
     res = await fetch(`/api${path}`, {
       ...init,
-      headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(init?.headers || {}),
+      },
     })
   } catch {
     throw new ApiError(0, "Could not reach the ResearchLab API. Is the backend running?")
+  }
+  if (res.status === 401 && typeof window !== "undefined") {
+    clearApiToken()
+    const back = encodeURIComponent(window.location.pathname + window.location.search)
+    // A full reload (not router.push) on purpose: it drops every cached response from the old session.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/auth/sign-in?redirectTo=${back}`)
+    throw new ApiError(401, "Please sign in")
   }
   if (!res.ok) {
     let detail = res.statusText

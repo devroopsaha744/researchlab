@@ -15,6 +15,10 @@ class Settings(BaseSettings):
 
     # CORS: comma-separated list of allowed origins
     cors_origins: str = "http://localhost:3000"
+    # Neon Auth (managed Better Auth). When AUTH_JWKS_URL is set, every user-scoped request needs a valid
+    # `Authorization: Bearer <jwt>`; without it, development falls back to the X-User-Email header.
+    auth_jwks_url: str | None = None
+    auth_issuer: str | None = None
 
     # LLM (Claude). Optional: without it, query understanding falls back to a deterministic parser.
     anthropic_api_key: str | None = None

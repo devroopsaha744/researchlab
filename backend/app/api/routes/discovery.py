@@ -15,8 +15,10 @@ router = APIRouter(prefix="/discovery", tags=["discovery"])
 
 
 @router.post("/understand", response_model=QueryUnderstanding)
-async def understand(req: SearchRequest) -> QueryUnderstanding:
-    """Preview the structured reading of a query (lets users edit keywords before searching)."""
+async def understand(req: SearchRequest, _user: User = Depends(current_user)) -> QueryUnderstanding:
+    """Preview the structured reading of a query (lets users edit keywords before searching).
+
+    Requires a signed-in user: it spends LLM tokens."""
     u, _ = await understand_query(req.query)
     return u
 

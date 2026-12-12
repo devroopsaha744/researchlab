@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }]
+    // `fallback` runs after app routes, so /api/auth/[...path] (Neon Auth) is served by Next itself.
+    return { beforeFiles: [], afterFiles: [], fallback: [{ source: "/api/:path*", destination: `${backend}/api/:path*` }] }
   },
 }
 

@@ -67,6 +67,7 @@ async def system_status() -> dict:
     s = get_settings()
     emb, rr = get_embedding_service(), get_reranker()
     return {
+        "auth": {"enabled": bool(s.auth_jwks_url), "provider": "neon-auth" if s.auth_jwks_url else "development-header"},
         "llm": {"enabled": s.llm_enabled, "provider": "anthropic", "model": s.anthropic_model if s.llm_enabled else None},
         "embeddings": {"enabled": emb.enabled, "model": emb.model_id if emb.enabled else None},
         "reranker": {"enabled": rr.enabled, "model": rr.model_id if rr.enabled else None},

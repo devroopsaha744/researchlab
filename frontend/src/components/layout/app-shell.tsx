@@ -1,12 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useState } from "react"
 import {
-  BookMarked, Compass, FlaskConical, FolderKanban, LayoutDashboard, Menu, Moon, Network, ScrollText, Settings, Sun,
+  BookMarked, Compass, FlaskConical, FolderKanban, LayoutDashboard, LogOut, Menu, Moon, Network, ScrollText, Settings, Sun,
 } from "lucide-react"
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { authClient, clearApiToken } from "@/lib/auth/client"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
@@ -92,8 +96,67 @@ export function ThemeToggle() {
   )
 }
 
+function initials(name?: string | null, email?: string | null) {
+  const src = (name || email || "?").trim()
+  const parts = src.split(/[\s@._-]+/).filter(Boolean)
+  return ((parts[0]?.[0] || "?") + (parts[1]?.[0] || "")).toUpperCase()
+}
+
+export function AccountMenu({ compact = false }: { compact?: boolean }) {
+  const { data: session, isPending } = authClient.useSession()
+  const router = useRouter()
+  const user = session?.user
+  if (isPending) return <div className={cn("h-10 animate-pulse rounded-md bg-sidebar-accent/60", compact && "size-9")} />
+  if (!user) return null
+
+  async function signOut() {
+    clearApiToken()
+    await authClient.signOut()
+    router.replace("/auth/sign-in")
+    router.refresh()
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          className={cn(
+            "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-sidebar-accent/60",
+            compact && "w-auto p-1",
+          )}
+          aria-label="Account"
+        >
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">
+            {initials(user.name, user.email)}
+          </span>
+          {!compact && (
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-medium">{user.name || user.email.split("@")[0]}</span>
+              <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
+            </span>
+          )}
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align={compact ? "end" : "start"} side={compact ? "bottom" : "top"} className="w-56">
+        <DropdownMenuLabel className="font-normal">
+          <span className="block truncate text-sm font-medium">{user.name}</span>
+          <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={signOut}>
+          <LogOut className="size-4" />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  // Sign-in and sign-up screens render full-bleed, without navigation.
+  if (pathname.startsWith("/auth")) return <main className="min-h-dvh">{children}</main>
   return (
     <div className="flex min-h-dvh">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar px-3 py-5 lg:flex">
@@ -101,9 +164,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mt-8 flex-1">
           <NavLinks />
         </div>
-        <div className="flex items-center justify-between px-2">
-          <p className="text-xs text-muted-foreground">Phase 1–3 · v0.1</p>
-          <ThemeToggle />
+        <div className="space-y-2 border-t border-sidebar-border pt-3">
+          <AccountMenu />
+          <div className="flex items-center justify-between px-2">
+            <p className="text-xs text-muted-foreground">Phase 1–3 · v0.1</p>
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -123,7 +189,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </SheetContent>
           </Sheet>
           <Logo />
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <AccountMenu compact />
+          </div>
         </header>
         <main className="flex-1">{children}</main>
       </div>

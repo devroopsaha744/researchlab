@@ -1,0 +1,75 @@
+{
+  "description": "Hand-labelled seed benchmark. Each query lists works a domain expert would expect a good literature search to surface (identified by arXiv id or DOI). Labels are incomplete: only these papers count as relevant, so Precision@K is a lower bound; Recall@K and MRR are the primary signals.",
+  "version": 1,
+  "queries": [
+    {
+      "id": "ssl-contrastive",
+      "query": "contrastive self-supervised learning of visual representations",
+      "relevant": [
+        {"arxiv": "2002.05709", "title": "SimCLR", "grade": 3},
+        {"arxiv": "1911.05722", "title": "MoCo", "grade": 3},
+        {"arxiv": "2006.07733", "title": "BYOL", "grade": 2},
+        {"arxiv": "2006.09882", "title": "SwAV", "grade": 2},
+        {"arxiv": "2003.04297", "title": "MoCo v2", "grade": 2},
+        {"arxiv": "2011.10566", "title": "SimSiam", "grade": 2},
+        {"arxiv": "1807.03748", "title": "CPC", "grade": 1}
+      ]
+    },
+    {
+      "id": "rag-knowledge-intensive",
+      "query": "retrieval-augmented generation for knowledge-intensive NLP tasks",
+      "relevant": [
+        {"arxiv": "2005.11401", "title": "RAG (Lewis et al.)", "grade": 3},
+        {"arxiv": "2002.08909", "title": "REALM", "grade": 3},
+        {"arxiv": "2004.04906", "title": "Dense Passage Retrieval", "grade": 2},
+        {"arxiv": "2007.01282", "title": "Fusion-in-Decoder", "grade": 2},
+        {"arxiv": "2112.04426", "title": "RETRO", "grade": 2},
+        {"arxiv": "2208.03299", "title": "Atlas", "grade": 2},
+        {"arxiv": "2312.10997", "title": "RAG survey (Gao et al.)", "grade": 1}
+      ]
+    },
+    {
+      "id": "multihop-qa",
+      "query": "multi-hop question answering with retrieval",
+      "relevant": [
+        {"arxiv": "1809.09600", "title": "HotpotQA", "grade": 3},
+        {"arxiv": "2108.00573", "title": "MuSiQue", "grade": 2},
+        {"arxiv": "2011.01060", "title": "2WikiMultiHopQA", "grade": 2},
+        {"arxiv": "2212.10509", "title": "IRCoT", "grade": 2},
+        {"arxiv": "2210.03350", "title": "Self-Ask", "grade": 2},
+        {"arxiv": "2009.12756", "title": "Multi-hop dense retrieval (MDR)", "grade": 2}
+      ]
+    },
+    {
+      "id": "gnn-molecules",
+      "query": "graph neural networks for molecular property prediction",
+      "relevant": [
+        {"arxiv": "1704.01212", "title": "Neural Message Passing for Quantum Chemistry", "grade": 3},
+        {"arxiv": "1703.00564", "title": "MoleculeNet", "grade": 3},
+        {"arxiv": "1706.08566", "title": "SchNet", "grade": 2},
+        {"arxiv": "1904.01561", "title": "Analyzing Learned Molecular Representations (Chemprop)", "grade": 2},
+        {"arxiv": "1905.12265", "title": "Strategies for Pre-training GNNs", "grade": 2}
+      ]
+    },
+    {
+      "id": "peft-llm",
+      "query": "parameter-efficient fine-tuning of large language models",
+      "relevant": [
+        {"arxiv": "2106.09685", "title": "LoRA", "grade": 3},
+        {"arxiv": "1902.00751", "title": "Adapters (Houlsby)", "grade": 3},
+        {"arxiv": "2101.00190", "title": "Prefix-Tuning", "grade": 2},
+        {"arxiv": "2104.08691", "title": "Prompt Tuning", "grade": 2},
+        {"arxiv": "2305.14314", "title": "QLoRA", "grade": 2}
+      ]
+    },
+    {
+      "id": "vit",
+      "query": "vision transformers for image classification",
+      "relevant": [
+        {"arxiv": "2010.11929", "title": "ViT", "grade": 3},
+        {"arxiv": "2012.12877", "title": "DeiT", "grade": 2},
+        {"arxiv": "2103.14030", "title": "Swin Transformer", "grade": 2}
+      ]
+    }
+  ]
+}

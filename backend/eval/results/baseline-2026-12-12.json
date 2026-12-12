@@ -1,0 +1,289 @@
+{
+  "run_at": "2026-12-12T22:07:05",
+  "api": "http://localhost:8000",
+  "limit": 50,
+  "summary": {
+    "final": {
+      "mrr": 0.215,
+      "p@10": 0.033,
+      "r@10": 0.048,
+      "ndcg@10": 0.094,
+      "p@20": 0.025,
+      "r@20": 0.075,
+      "ndcg@20": 0.103
+    },
+    "fused": {
+      "mrr": 0.227,
+      "p@10": 0.033,
+      "r@10": 0.079,
+      "ndcg@10": 0.118,
+      "p@20": 0.017,
+      "r@20": 0.079,
+      "ndcg@20": 0.118
+    },
+    "duplicate_rate": 0.0
+  },
+  "queries": [
+    {
+      "id": "ssl-contrastive",
+      "seconds": 18.4,
+      "sources_ok": [
+        "arxiv",
+        "crossref",
+        "openalex"
+      ],
+      "duplicate_rate": 0.0,
+      "found": [
+        "arxiv:1807.03748",
+        "arxiv:1911.05722",
+        "arxiv:2002.05709"
+      ],
+      "missing": [
+        "arxiv:2003.04297",
+        "arxiv:2006.07733",
+        "arxiv:2006.09882",
+        "arxiv:2011.10566"
+      ],
+      "source_coverage": {
+        "semantic_scholar": 18,
+        "arxiv": 16,
+        "openalex": 41,
+        "crossref": 8
+      },
+      "final": {
+        "mrr": 0.16666666666666666,
+        "p@10": 0.1,
+        "r@10": 0.14285714285714285,
+        "ndcg@10": 0.14867585044435283,
+        "p@20": 0.05,
+        "r@20": 0.14285714285714285,
+        "ndcg@20": 0.14867585044435283
+      },
+      "fused": {
+        "mrr": 0.025,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      }
+    },
+    {
+      "id": "rag-knowledge-intensive",
+      "seconds": 19.0,
+      "sources_ok": [
+        "arxiv",
+        "crossref",
+        "openalex"
+      ],
+      "duplicate_rate": 0.0,
+      "found": [
+        "arxiv:2005.11401",
+        "arxiv:2312.10997"
+      ],
+      "missing": [
+        "arxiv:2002.08909",
+        "arxiv:2004.04906",
+        "arxiv:2007.01282",
+        "arxiv:2112.04426",
+        "arxiv:2208.03299"
+      ],
+      "source_coverage": {
+        "semantic_scholar": 0,
+        "arxiv": 14,
+        "openalex": 34,
+        "crossref": 11
+      },
+      "final": {
+        "mrr": 1.0,
+        "p@10": 0.1,
+        "r@10": 0.14285714285714285,
+        "ndcg@10": 0.41738588053605413,
+        "p@20": 0.05,
+        "r@20": 0.14285714285714285,
+        "ndcg@20": 0.41738588053605413
+      },
+      "fused": {
+        "mrr": 1.0,
+        "p@10": 0.1,
+        "r@10": 0.14285714285714285,
+        "ndcg@10": 0.41738588053605413,
+        "p@20": 0.05,
+        "r@20": 0.14285714285714285,
+        "ndcg@20": 0.41738588053605413
+      }
+    },
+    {
+      "id": "multihop-qa",
+      "seconds": 14.5,
+      "sources_ok": [
+        "arxiv",
+        "crossref",
+        "openalex"
+      ],
+      "duplicate_rate": 0.0,
+      "found": [
+        "arxiv:2009.12756"
+      ],
+      "missing": [
+        "arxiv:1809.09600",
+        "arxiv:2011.01060",
+        "arxiv:2108.00573",
+        "arxiv:2210.03350",
+        "arxiv:2212.10509"
+      ],
+      "source_coverage": {
+        "semantic_scholar": 0,
+        "arxiv": 29,
+        "openalex": 33,
+        "crossref": 15
+      },
+      "final": {
+        "mrr": 0.0625,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.05,
+        "r@20": 0.16666666666666666,
+        "ndcg@20": 0.05274915074250761
+      },
+      "fused": {
+        "mrr": 0.041666666666666664,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      }
+    },
+    {
+      "id": "gnn-molecules",
+      "seconds": 16.2,
+      "sources_ok": [
+        "arxiv",
+        "crossref",
+        "openalex"
+      ],
+      "duplicate_rate": 0.0,
+      "found": [
+        "arxiv:1704.01212"
+      ],
+      "missing": [
+        "arxiv:1703.00564",
+        "arxiv:1706.08566",
+        "arxiv:1904.01561",
+        "arxiv:1905.12265"
+      ],
+      "source_coverage": {
+        "semantic_scholar": 0,
+        "arxiv": 25,
+        "openalex": 45,
+        "crossref": 8
+      },
+      "final": {
+        "mrr": 0.0196078431372549,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      },
+      "fused": {
+        "mrr": 0.020833333333333332,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      }
+    },
+    {
+      "id": "peft-llm",
+      "seconds": 18.3,
+      "sources_ok": [
+        "arxiv",
+        "crossref",
+        "openalex"
+      ],
+      "duplicate_rate": 0.0,
+      "found": [
+        "arxiv:2106.09685"
+      ],
+      "missing": [
+        "arxiv:1902.00751",
+        "arxiv:2101.00190",
+        "arxiv:2104.08691",
+        "arxiv:2305.14314"
+      ],
+      "source_coverage": {
+        "semantic_scholar": 0,
+        "arxiv": 22,
+        "openalex": 41,
+        "crossref": 10
+      },
+      "final": {
+        "mrr": 0.0196078431372549,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      },
+      "fused": {
+        "mrr": 0.02564102564102564,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      }
+    },
+    {
+      "id": "vit",
+      "seconds": 19.3,
+      "sources_ok": [
+        "arxiv",
+        "crossref",
+        "openalex"
+      ],
+      "duplicate_rate": 0.0,
+      "found": [
+        "arxiv:2010.11929",
+        "arxiv:2103.14030"
+      ],
+      "missing": [
+        "arxiv:2012.12877"
+      ],
+      "source_coverage": {
+        "semantic_scholar": 0,
+        "arxiv": 15,
+        "openalex": 38,
+        "crossref": 13
+      },
+      "final": {
+        "mrr": 0.0196078431372549,
+        "p@10": 0.0,
+        "r@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@20": 0.0,
+        "r@20": 0.0,
+        "ndcg@20": 0.0
+      },
+      "fused": {
+        "mrr": 0.25,
+        "p@10": 0.1,
+        "r@10": 0.3333333333333333,
+        "ndcg@10": 0.290079576414554,
+        "p@20": 0.05,
+        "r@20": 0.3333333333333333,
+        "ndcg@20": 0.290079576414554
+      }
+    }
+  ]
+}

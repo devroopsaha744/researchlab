@@ -18,3 +18,7 @@ frontend/.env
 .DS_Store
 .vercel
 .env
+
+# Env files with secrets (any variant)
+.env.*
+!.env.example

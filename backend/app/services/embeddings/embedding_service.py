@@ -51,7 +51,7 @@ class EmbeddingService:
             return []
         if self.provider == "fastembed":
             model = await self._fastembed()
-            return await asyncio.to_thread(lambda: [v.tolist() for v in model.embed(texts, batch_size=32)])
+            return await asyncio.to_thread(lambda: [v.tolist() for v in model.embed(texts, batch_size=get_settings().inference_batch_size)])
         if self.provider == "voyage":
             return await self._voyage(texts, "document")
         raise RuntimeError("embeddings disabled")

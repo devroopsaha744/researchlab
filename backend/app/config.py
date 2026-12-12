@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     voyage_embedding_model: str = "voyage-3.5-lite"
     voyage_rerank_model: str = "rerank-2.5-lite"
     model_cache_dir: str | None = None
+    # Local ONNX inference batch size. 32 peaks at ~1.6 GB RSS; 8 at ~0.85 GB, which fits small serverless instances.
+    inference_batch_size: int = 8
 
     # Auth (development: single local user identified by header or default)
     default_user_email: str = "researcher@local"

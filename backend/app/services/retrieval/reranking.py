@@ -67,7 +67,7 @@ class Reranker:
                         TextCrossEncoder, self.model_name, cache_dir=get_settings().model_cache_dir
                     )
             model = self._model
-            logits = await asyncio.to_thread(lambda: list(model.rerank(query, documents, batch_size=32)))
+            logits = await asyncio.to_thread(lambda: list(model.rerank(query, documents, batch_size=get_settings().inference_batch_size)))
             return [calibrate_logit(float(x)) for x in logits]
         if self.provider == "voyage":
             s = get_settings()
